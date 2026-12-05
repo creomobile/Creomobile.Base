@@ -7,6 +7,14 @@ others depend on has to be there for their dependency floor to resolve.
 
 Dates are release dates. Versions are the tags `<package-id-lowercase>/v<version>`.
 
+## 1.0.2
+
+**A patch.** No code in any package changed.
+
+- The tests' `Npgsql` and `Npgsql.EntityFrameworkCore.PostgreSQL` move from 10.0.3 to 10.0.4,
+  a bug-fix release of the driver and the EF Core provider. No published package depends on
+  either, so no consumer's floor moves with it.
+
 ## 1.0.1 — 2026-11-10
 
 **A patch: three packages raise their dependency floors within the same majors.** No code in
