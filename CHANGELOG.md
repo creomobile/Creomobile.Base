@@ -7,7 +7,43 @@ others depend on has to be there for their dependency floor to resolve.
 
 Dates are release dates. Versions are the tags `<package-id-lowercase>/v<version>`.
 
-## 1.0.2
+## 1.0.3 — 2026-12-06
+
+**A patch: one package raises a dependency floor within the same major — and that dependency
+broke part of its own API in this minor.** No code in any package changed.
+
+- `Creomobile.Testing.Postgres.Xunit` — `Testcontainers.PostgreSql` 4.16.0 to 4.17.0, which
+  brings `Testcontainers` 4.17.0 with it.
+
+**What can reach you, and only through `Container`.** Testcontainers lists one breaking change
+in 4.17.0: every container now gets a connection string provider of its own, where containers
+built from one builder used to share one and all answered with the address of the container
+started last. To do that it replaced `IContainerConfiguration.ConnectionStringProvider` with
+`ConnectionStringProviderFactory` (and the `ContainerConfiguration` constructor parameter
+likewise), and marked `WithConnectionStringProvider(provider)` obsolete in favour of
+`WithConnectionStringProvider(() => new MyProvider())`.
+
+- Code that reads `ConnectionStringProvider` from a container's configuration — in a startup
+  callback, or in a Testcontainers module of your own — stops compiling (CS1061) and reads
+  `ConnectionStringProviderFactory` instead.
+- Code that passes a provider instance to `WithConnectionStringProvider` gets CS0618, which
+  is an error in a build that treats warnings as errors.
+- A project that pins `Testcontainers` or `Testcontainers.PostgreSql` to 4.16.0 itself gets
+  NU1605 until it moves the pin.
+
+This package builds one container through the PostgreSql module's stock builder and touches
+none of this, and code that stays on `GetConnectionString` notices nothing. It is a patch by
+the rule of 1.0.0 — a floor raised within the same major — and it is said here in full because
+the README's promise about `Container` was written in terms of Testcontainers' majors, and
+this time the break came in a minor. The README now says so.
+
+The rest of 4.17.0 is fixes on the path this package does use: the module's startup script
+runs only after it has been copied completely, a wait strategy stops being evaluated after its
+timeout, host ports that are already forwarded are skipped.
+
+**The other three packages — no change.** Republished at 1.0.3 because the version is shared.
+
+## 1.0.2 — 2026-12-05
 
 **A patch.** No code in any package changed.
 

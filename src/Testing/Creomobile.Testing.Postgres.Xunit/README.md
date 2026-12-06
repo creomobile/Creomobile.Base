@@ -92,8 +92,9 @@ length of one test assembly, so they carry no decision worth restating per repos
 reading logs. It is disposed by the fixture; never dispose it from a test.
 
 **Using it couples you to Testcontainers, and that is deliberate.** The property hands
-back that library's own type rather than something of ours, so a major version of
-Testcontainers is a breaking change for code that touches it — where code that stays on
+back that library's own type rather than something of ours, so a release of
+Testcontainers that breaks its own API — a new major, or a minor that says so, as 4.17.0
+did — is a breaking change for code that touches it, where code that stays on
 `GetConnectionString` is unaffected. The alternative was a set of narrow wrappers for
 needs nobody has demonstrated yet; an escape hatch you can see is better than one
 guessed at in advance. If you find yourself needing something specific through it,
