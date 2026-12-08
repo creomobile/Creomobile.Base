@@ -7,6 +7,25 @@ others depend on has to be there for their dependency floor to resolve.
 
 Dates are release dates. Versions are the tags `<package-id-lowercase>/v<version>`.
 
+## 1.0.4 — 2026-12-08
+
+**A patch: one package raises a dependency floor within the same major.** No code in any
+package changed.
+
+- `Creomobile.Testing.Postgres.Xunit` — `xunit.v3.extensibility.core` 4.0.3 to 4.0.4.
+
+xunit 4.0.4 is a bug-fix release. The change a user of this package may notice: under the
+Microsoft Testing Platform, `dotnet test` again reports a cleanup failure the way 4.0.2 and
+earlier did — 4.0.4 partially reverts the 4.0.3 change described under 1.0.1. The Testing
+Platform's command line now rejects a numeric value that names no valid choice for
+`--explicit`, `--method-display`, `--method-display-options`, `--parallel`,
+`--parallel-algorithm` and `--xunit-list`; named values keep working, and so do valid
+numeric ones, which xunit advises against relying on. xunit binds its own packages to one exact version, so a test
+project on `4.0.3` moves to `4.0.4` with this package. Its README now says xunit `4.0.4` or
+newer.
+
+**The other three packages — no change.** Republished at 1.0.4 because the version is shared.
+
 ## 1.0.3 — 2026-12-06
 
 **A patch: one package raises a dependency floor within the same major — and that dependency
