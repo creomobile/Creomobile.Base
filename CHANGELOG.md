@@ -7,6 +7,24 @@ others depend on has to be there for their dependency floor to resolve.
 
 Dates are release dates. Versions are the tags `<package-id-lowercase>/v<version>`.
 
+## 1.0.5 — 2026-12-14
+
+**A patch: dependency floors raised within the same major — the .NET 10.0.16 servicing
+release.** No code in any package changed.
+
+- `Creomobile.Data.EFCore.CamelCaseColumns` and `Creomobile.Data.EFCore.Timestamps` —
+  `Microsoft.EntityFrameworkCore.Relational` 10.0.15 to 10.0.16.
+
+EF Core 10.0.16 is a servicing release with bug fixes and no breaking change listed. One of
+its fixes, a race on the first concurrent access to `GetRelationalModel`, is on the path these
+packages' tests take when they create their tables; the others (Azure SQL `JSON_VALUE`, JSON
+complex-property projections with identity resolution) are not on our path. The reason to
+take it is the floor: these two packages now require
+`Microsoft.EntityFrameworkCore.Relational` 10.0.16 or later.
+
+**Creomobile.Data.Abstractions — no change.** Republished at 1.0.5 because the version is
+shared.
+
 ## 1.0.4 — 2026-12-08
 
 **A patch: one package raises a dependency floor within the same major.** No code in any
