@@ -14,13 +14,17 @@ release.** No code in any package changed.
 
 - `Creomobile.Data.EFCore.CamelCaseColumns` and `Creomobile.Data.EFCore.Timestamps` —
   `Microsoft.EntityFrameworkCore.Relational` 10.0.15 to 10.0.16.
+- `Creomobile.Testing.Postgres.Xunit` — `Microsoft.Extensions.Logging.Abstractions` 10.0.15
+  to 10.0.16.
 
 EF Core 10.0.16 is a servicing release with bug fixes and no breaking change listed. One of
 its fixes, a race on the first concurrent access to `GetRelationalModel`, is on the path these
 packages' tests take when they create their tables; the others (Azure SQL `JSON_VALUE`, JSON
 complex-property projections with identity resolution) are not on our path. The reason to
 take it is the floor: these two packages now require
-`Microsoft.EntityFrameworkCore.Relational` 10.0.16 or later.
+`Microsoft.EntityFrameworkCore.Relational` 10.0.16 or later. The release notes of 10.0.16
+list no change of `Microsoft.Extensions.Logging.Abstractions`; `Creomobile.Testing.Postgres.Xunit`
+now requires it at 10.0.16 or later, to move with the platform.
 
 **Creomobile.Data.Abstractions — no change.** Republished at 1.0.5 because the version is
 shared.
